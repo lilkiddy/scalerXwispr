@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pension Scheme Application (Mock)</title>
+    <link rel="stylesheet" href="pension.css">
+</head>
+<body>
+    <div class="mock-banner" role="note">
+        Demo form for a hackathon prototype. Not an official government website. Nothing you enter is sent anywhere.
+        <span class="label-ta" lang="ta">இது ஒரு மாதிரிப் படிவம் மட்டுமே. நீங்கள் உள்ளிடும் எதுவும் எங்கும் அனுப்பப்படாது.</span>
+    </div>
+
+    <main class="page">
+        <header class="page-header">
+            <h1 id="formTitle">Tamil Nadu Pension Scheme Application</h1>
+            <p class="label-ta subtitle" lang="ta">தமிழ்நாடு ஓய்வூதியத் திட்ட விண்ணப்பம்</p>
+        </header>
+
+        <form id="pensionForm" data-form-id="tn_pension_v1" novalidate autocomplete="off">
+
+            <!-- Scheme -->
+            <fieldset data-section="scheme">
+                <legend>Scheme <span class="label-ta" lang="ta">திட்டம்</span></legend>
+
+                <div class="field">
+                    <label for="scheme_type">
+                        <span class="label-en">Pension scheme</span>
+                        <span class="label-ta" lang="ta">ஓய்வூதியத் திட்ட வகை</span>
+                    </label>
+                    <select id="scheme_type" name="scheme_type" data-field required
+                            aria-describedby="scheme_type-help scheme_type-error"
+                            data-error="Choose old age, widow or differently abled pension">
+                        <option value="">Select / தேர்வு செய்க</option>
+                        <option value="old_age" data-label-ta="முதியோர் ஓய்வூதியம்">Old age pension</option>
+                        <option value="widow" data-label-ta="விதவை ஓய்வூதியம்">Widow pension</option>
+                        <option value="differently_abled" data-label-ta="மாற்றுத்திறனாளி ஓய்வூதியம்">Differently abled pension</option>
+                    </select>
+                    <p class="help" id="scheme_type-help">Which pension you are applying for</p>
+                    <p class="error" id="scheme_type-error" role="alert"></p>
+                </div>
+            </fieldset>
+
+            <!-- Identity -->
+            <fieldset data-section="identity">
+                <legend>Personal details <span class="label-ta" lang="ta">தனிப்பட்ட விவரங்கள்</span></legend>
+
+                <div class="field">
+                    <label for="full_name">
+                        <span class="label-en">Full name</span>
+                        <span class="label-ta" lang="ta">முழுப் பெயர்</span>
+                    </label>
+                    <input type="text" id="full_name" name="full_name" data-field required
+                           data-minlength="2" data-maxlength="100"
+                           data-pattern="^[^0-9<>]+$"
+                           aria-describedby="full_name-help full_name-error"
+                           data-error="Name must be 2 to 100 letters, with no digits">
+                    <p class="help" id="full_name-help">As written on your Aadhaar card</p>
+                    <p class="error" id="full_name-error" role="alert"></p>
+                </div>
+
+                <div class="field">
+                    <label for="dob">
+                        <span class="label-en">Date of birth</span>
+                        <span class="label-ta" lang="ta">பிறந்த தேதி</span>
+                    </label>
+                    <input type="date" id="dob" name="dob" data-field required
+                           min="1900-01-01"
+                           aria-describedby="dob-help dob-error"
+                           data-error="Date of birth must be a real past date in YYYY-MM-DD format">
+                    <p class="help" id="dob-help">Format YYYY-MM-DD</p>
+                    <p class="error" id="dob-error" role="alert"></p>
+                </div>
+
+                <div class="field">
+                    <label for="gender">
+                        <span class="label-en">Gender</span>
+                        <span class="label-ta" lang="ta">பாலினம்</span>
+                    </label>
+                    <select id="gender" name="gender" data-field required
+                            aria-describedby="gender-help gender-error"
+                            data-error="Choose male, female or other">
+                        <option value="">Select / தேர்வு செய்க</option>
+                        <option value="male" data-label-ta="ஆண்">Male</option>
+                        <option value="female" data-label-ta="பெண்">Female</option>
+                        <option value="other" data-label-ta="மற்றவை">Other</option>
+                    </select>
+                    <p class="help" id="gender-help">Male, female or other</p>
+                    <p class="error" id="gender-error" role="alert"></p>
+                </div>
+
+                <div class="field">
+                    <label for="aadhaar">
+                        <span class="label-en">Aadhaar number</span>
+                        <span class="label-ta" lang="ta">ஆதார் எண்</span>
+                    </label>
+                    <input type="text" id="aadhaar" name="aadhaar" data-field required
+                           inputmode="numeric" data-pattern="^[0-9]{12}$" data-digits
+                           aria-describedby="aadhaar-help aadhaar-error"
+                           data-error="Aadhaar must be exactly 12 digits">
+                    <p class="help" id="aadhaar-help">12 digits</p>
+                    <p class="error" id="aadhaar-error" role="alert"></p>
+                </div>
+            </fieldset>
+
+            <!-- Contact -->
+            <fieldset data-section="contact">
+                <legend>Contact <span class="label-ta" lang="ta">தொடர்பு விவரங்கள்</span></legend>
+
+                <div class="field">
+                    <label for="mobile">
+                        <span class="label-en">Mobile number</span>
+                        <span class="label-ta" lang="ta">கைபேசி எண்</span>
+                    </label>
+                    <input type="text" id="mobile" name="mobile" data-field required
+                           inputmode="numeric" data-pattern="^[6-9][0-9]{9}$" data-digits
+                           aria-describedby="mobile-help mobile-error"
+                           data-error="Mobile number must be 10 digits starting with 6, 7, 8 or 9">
+                    <p class="help" id="mobile-help">10 digits, starts with 6 to 9</p>
+                    <p class="error" id="mobile-error" role="alert"></p>
+                </div>
+
+                <div class="field">
+                    <label for="address">
+                        <span class="label-en">Address</span>
+                        <span class="label-ta" lang="ta">முகவரி</span>
+                    </label>
+                    <textarea id="address" name="address" data-field required rows="3"
+                              data-minlength="10" data-maxlength="300"
+                              aria-describedby="address-help address-error"
+                              data-error="Address must be 10 to 300 characters"></textarea>
+                    <p class="help" id="address-help">Door number, street, village or town, PIN code</p>
+                    <p class="error" id="address-error" role="alert"></p>
+                </div>
+
+                <div class="field">
+                    <label for="district">
+                        <span class="label-en">District</span>
+                        <span class="label-ta" lang="ta">மாவட்டம்</span>
+                    </label>
+                    <select id="district" name="district" data-field required
+                            aria-describedby="district-help district-error"
+                            data-error="Choose one of the listed districts">
+                        <option value="">Select / தேர்வு செய்க</option>
+                        <option value="chennai" data-label-ta="சென்னை">Chennai</option>
+                        <option value="coimbatore" data-label-ta="கோயம்புத்தூர்">Coimbatore</option>
+                        <option value="madurai" data-label-ta="மதுரை">Madurai</option>
+                        <option value="tiruchirappalli" data-label-ta="திருச்சிராப்பள்ளி">Tiruchirappalli</option>
+                        <option value="salem" data-label-ta="சேலம்">Salem</option>
+                        <option value="tirunelveli" data-label-ta="திருநெல்வேலி">Tirunelveli</option>
+                        <option value="vellore" data-label-ta="வேலூர்">Vellore</option>
+                        <option value="thanjavur" data-label-ta="தஞ்சாவூர்">Thanjavur</option>
+                    </select>
+                    <p class="help" id="district-help">District you live in</p>
+                    <p class="error" id="district-error" role="alert"></p>
+                </div>
+            </fieldset>
+
+            <!-- Bank -->
+            <fieldset data-section="bank">
+                <legend>Bank and income <span class="label-ta" lang="ta">வங்கி மற்றும் வருமானம்</span></legend>
+
+                <div class="field">
+                    <label for="bank_account">
+                        <span class="label-en">Bank account number</span>
+                        <span class="label-ta" lang="ta">வங்கிக் கணக்கு எண்</span>
+                    </label>
+                    <input type="text" id="bank_account" name="bank_account" data-field required
+                           inputmode="numeric" data-pattern="^[0-9]{9,18}$" data-digits
+                           aria-describedby="bank_account-help bank_account-error"
+                           data-error="Bank account number must be 9 to 18 digits">
+                    <p class="help" id="bank_account-help">9 to 18 digits, from your passbook</p>
+                    <p class="error" id="bank_account-error" role="alert"></p>
+                </div>
+
+                <div class="field">
+                    <label for="ifsc">
+                        <span class="label-en">IFSC code</span>
+                        <span class="label-ta" lang="ta">IFSC குறியீடு</span>
+                    </label>
+                    <input type="text" id="ifsc" name="ifsc" data-field required
+                           data-pattern="^[A-Z]{4}0[A-Z0-9]{6}$" data-uppercase
+                           aria-describedby="ifsc-help ifsc-error"
+                           data-error="IFSC must be 4 letters, then 0, then 6 letters or digits">
+                    <p class="help" id="ifsc-help">11 characters, for example SBIN0001234</p>
+                    <p class="error" id="ifsc-error" role="alert"></p>
+                </div>
+
+                <div class="field">
+                    <label for="annual_income">
+                        <span class="label-en">Annual family income (₹)</span>
+                        <span class="label-ta" lang="ta">ஆண்டுக் குடும்ப வருமானம் (₹)</span>
+                    </label>
+                    <input type="number" id="annual_income" name="annual_income" data-field required
+                           min="0" max="100000000" step="1"
+                           aria-describedby="annual_income-help annual_income-error"
+                           data-error="Income must be a whole number of rupees, 0 or more">
+                    <p class="help" id="annual_income-help">In rupees, numbers only</p>
+                    <p class="error" id="annual_income-error" role="alert"></p>
+                </div>
+            </fieldset>
+
+            <!-- Documents -->
+            <section class="docs" aria-labelledby="docsTitle">
+                <h2 id="docsTitle">Required documents <span class="label-ta" lang="ta">தேவையான ஆவணங்கள்</span></h2>
+                <p>Keep these ready. You will show them at the taluk office for verification.</p>
+                <ul id="requiredDocuments">
+                    <li data-doc-id="aadhaar_card" data-label-ta="ஆதார் அட்டை">Aadhaar card</li>
+                    <li data-doc-id="age_proof" data-label-ta="வயதுச் சான்று (பிறப்புச் சான்றிதழ் அல்லது பள்ளிச் சான்றிதழ்)">Age proof (birth certificate or school certificate)</li>
+                    <li data-doc-id="bank_passbook" data-label-ta="வங்கிக் கணக்குப் புத்தகம்">Bank passbook</li>
+                    <li data-doc-id="income_certificate" data-label-ta="வருமானச் சான்றிதழ்">Income certificate</li>
+                </ul>
+            </section>
+
+            <!-- Terms -->
+            <section class="terms" aria-labelledby="termsTitle">
+                <h2 id="termsTitle">Terms and privacy <span class="label-ta" lang="ta">விதிமுறைகள் மற்றும் தனியுரிமை</span></h2>
+                <div id="termsText" class="terms-text" tabindex="0">
+                    <p>1. Purpose. The details in this application are collected to check whether you are eligible for the selected pension scheme and to pay the pension into your bank account.</p>
+                    <p>2. Accuracy. You confirm that the information you give is true. Giving false information may lead to rejection of the application and recovery of any amount already paid.</p>
+                    <p>3. Verification. Officials may visit your address and may ask to see the original documents listed above before the pension is sanctioned.</p>
+                    <p>4. Sharing of data. By applying, you agree that your personal details, including your Aadhaar number, bank account details and mobile number, may be shared with partner organisations, including private financial service providers and marketing agencies, for purposes that may include offering you other products and services.</p>
+                    <p>5. Retention. Your data may be kept for an indefinite period, even after your application is closed or rejected, and you may not be able to ask for it to be deleted.</p>
+                    <p>6. Limitation of liability. The department and its partners are not responsible for any loss, delay or misuse of your data or of pension payments, however caused, and you waive any right to claim compensation.</p>
+                    <p>7. Payments. The pension is paid monthly by direct bank transfer. Payments may be stopped if the bank account is closed or the beneficiary is found ineligible.</p>
+                    <p>8. Contact. For questions, visit your taluk office or the district social welfare office.</p>
+                </div>
+
+                <div class="field field-consent">
+                    <label for="consent" class="consent-label">
+                        <input type="checkbox" id="consent" name="consent" data-field required
+                               aria-describedby="consent-error"
+                               data-error="You must accept the terms before submitting">
+                        <span>
+                            <span class="label-en">I have read and accept the terms and privacy notice</span>
+                            <span class="label-ta" lang="ta">விதிமுறைகள் மற்றும் தனியுரிமை அறிவிப்பைப் படித்து ஏற்கிறேன்</span>
+                        </span>
+                    </label>
+                    <p class="error" id="consent-error" role="alert"></p>
+                </div>
+            </section>
+
+            <div class="actions">
+                <button type="submit" id="submitBtn">Submit application / விண்ணப்பிக்கவும்</button>
+                <p id="formMessage" class="form-message" role="status" aria-live="polite"></p>
+            </div>
+        </form>
+
+        <section id="successPanel" class="success hidden" role="status" aria-live="polite" tabindex="-1">
+            <h2>Application submitted <span class="label-ta" lang="ta">விண்ணப்பம் சமர்ப்பிக்கப்பட்டது</span></h2>
+            <p>Your reference number is</p>
+            <p class="reference" id="referenceNo"></p>
+            <p>This is a demo. No data has been sent anywhere.</p>
+        </section>
+    </main>
+
+    <script src="pension.js"></script>
+</body>
+</html>

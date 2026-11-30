@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "pension-form": {
+      "command": "node",
+      "args": ["mcp/form-mcp/server.mjs"]
+    }
+  }
+}

@@ -1,0 +1,25 @@
+# Secrets (the repo must start without keys)
+.env
+.env.*
+!.env.example
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+
+# Node (MCP test harness)
+node_modules/
+
+# Local-only Claude preview config (machine-specific paths)
+.claude/launch.json
+
+# Per-user agent memory (personal facts, never commit)
+memory/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

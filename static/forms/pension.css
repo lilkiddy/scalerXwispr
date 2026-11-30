@@ -1,0 +1,150 @@
+:root {
+    --bg: #ffffff;
+    --text: #111111;
+    --muted: #3a3a3a;
+    --border: #555555;
+    --accent: #0b4f9c;
+    --accent-text: #ffffff;
+    --error: #b00020;
+    --error-bg: #fdecee;
+    --filled: #11692c;
+    --filled-bg: #eaf6ee;
+    --current: #c25e00;
+    --banner-bg: #fff4cc;
+    --panel-bg: #f4f6f8;
+    --focus: #ffbf00;
+}
+
+* { box-sizing: border-box; }
+
+html { font-size: 20px; }
+
+body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: "Segoe UI", "Nirmala UI", "Noto Sans Tamil", "Latha", system-ui, sans-serif;
+    line-height: 1.5;
+}
+
+.hidden { display: none !important; }
+
+.mock-banner {
+    background: var(--banner-bg);
+    border-bottom: 2px solid #8a6d00;
+    padding: 0.6rem 1rem;
+    font-size: 0.85rem;
+    text-align: center;
+}
+.mock-banner .label-ta { display: block; }
+
+.page {
+    max-width: 820px;
+    margin: 0 auto;
+    padding: 1rem 1rem 4rem;
+}
+
+.page-header h1 { font-size: 1.6rem; margin: 0.5rem 0 0; }
+.subtitle { margin: 0.2rem 0 1rem; font-size: 1.1rem; color: var(--muted); }
+
+fieldset, .docs, .terms {
+    border: 2px solid var(--border);
+    border-radius: 10px;
+    padding: 0.5rem 1.2rem 1rem;
+    margin: 0 0 1.5rem;
+}
+legend, .docs h2, .terms h2 {
+    font-size: 1.15rem;
+    font-weight: 700;
+    padding: 0 0.4rem;
+}
+.docs h2, .terms h2 { margin: 0.6rem 0; padding: 0; }
+legend .label-ta, h2 .label-ta { font-weight: 400; color: var(--muted); margin-left: 0.4rem; }
+
+.field {
+    margin: 1rem 0;
+    padding: 0.6rem 0.8rem;
+    border: 3px solid transparent;
+    border-radius: 8px;
+    transition: background-color 0.3s, border-color 0.3s;
+}
+.field label { display: block; font-weight: 600; margin-bottom: 0.3rem; }
+.field label .label-ta { display: block; font-weight: 400; color: var(--muted); font-size: 0.95rem; }
+
+input[type="text"], input[type="date"], input[type="number"], select, textarea {
+    width: 100%;
+    font: inherit;
+    font-size: 1.05rem;
+    padding: 0.55rem 0.7rem;
+    color: var(--text);
+    background: #fff;
+    border: 2px solid var(--border);
+    border-radius: 6px;
+}
+textarea { resize: vertical; }
+
+input:focus-visible, select:focus-visible, textarea:focus-visible, button:focus-visible, .terms-text:focus-visible {
+    outline: 4px solid var(--focus);
+    outline-offset: 2px;
+}
+
+.help { margin: 0.3rem 0 0; font-size: 0.85rem; color: var(--muted); }
+.error { margin: 0.3rem 0 0; font-size: 0.9rem; font-weight: 600; color: var(--error); }
+.error:empty { display: none; }
+
+/* Demo feedback states */
+.field.is-filled { background: var(--filled-bg); border-color: var(--filled); }
+.field.is-filled label .label-en::after { content: "  ✓"; color: var(--filled); }
+.field.has-error { background: var(--error-bg); border-color: var(--error); }
+.field.is-current { border-color: var(--current); border-style: dashed; }
+.field.is-current.is-filled { border-style: solid; border-color: var(--current); }
+
+.docs ul { margin: 0.4rem 0 0.6rem; padding-left: 1.4rem; }
+.docs li { margin: 0.2rem 0; }
+
+.terms-text {
+    max-height: 18rem;
+    overflow-y: auto;
+    background: var(--panel-bg);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 0.4rem 1rem;
+    font-size: 0.95rem;
+}
+
+.consent-label { display: flex !important; gap: 0.8rem; align-items: flex-start; cursor: pointer; }
+.consent-label input { width: 1.6rem; height: 1.6rem; margin-top: 0.15rem; flex-shrink: 0; accent-color: var(--accent); }
+
+.actions { text-align: center; }
+button {
+    font: inherit;
+    font-size: 1.1rem;
+    font-weight: 700;
+    padding: 0.8rem 1.6rem;
+    color: var(--accent-text);
+    background: var(--accent);
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
+button:disabled { opacity: 0.5; cursor: not-allowed; }
+.form-message { color: var(--error); font-weight: 600; min-height: 1.5em; }
+
+.success {
+    border: 3px solid var(--filled);
+    background: var(--filled-bg);
+    border-radius: 10px;
+    padding: 1rem 1.2rem;
+    text-align: center;
+}
+.success h2 { margin-top: 0; }
+.reference { font-size: 1.8rem; font-weight: 700; letter-spacing: 0.05em; margin: 0.2rem 0 0.8rem; }
+
+@media (prefers-reduced-motion: reduce) {
+    .field { transition: none; }
+}
+
+@media (max-width: 480px) {
+    html { font-size: 18px; }
+    fieldset, .docs, .terms { padding: 0.4rem 0.7rem 0.8rem; }
+}
