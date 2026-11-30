@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Stub pension form (for bridge testing only)</title>
+<style>
+  body { font-family: system-ui, sans-serif; margin: 16px; background: #fff; color: #111; font-size: 17px; }
+  h1 { font-size: 1.2rem; }
+  label { display: block; margin-top: 10px; font-weight: 600; }
+  input, select, textarea { width: 100%; padding: 8px; font-size: 1rem; box-sizing: border-box; }
+  .hl { outline: 3px solid #2e7d32; background: #f1faf1; }
+  .terms { margin-top: 16px; padding: 10px; background: #f5f5f5; font-size: 0.9rem; }
+  #result { margin-top: 16px; padding: 12px; background: #e8f5e9; display: none; font-weight: 700; }
+</style>
+</head>
+<body>
+<h1>Tamil Nadu Pension Application (stub)</h1>
+<form id="form" onsubmit="return false"></form>
+<div class="terms" id="terms"><b>Terms and Privacy</b><p>
+Your personal data may be shared with third party partners for marketing and profiling. By applying you waive
+any right to compensation and agree the department is not liable for delays. The department may modify these terms
+at any time without notice and may retain your data indefinitely.</p>
+<label><input type="checkbox" id="consent" disabled style="width:auto"> I agree to the terms</label></div>
+<div id="result"></div>
+
+<script>
+const FIELDS = [
+  { id: "scheme_type", label: "Pension scheme", label_ta: "ஓய்வூதியத் திட்டம்", type: "select", required: true,
+    options: [{ value: "old_age", label: "Old age pension", label_ta: "முதியோர் ஓய்வூதியம்" },
+              { value: "widow", label: "Widow pension", label_ta: "விதவை ஓய்வூதியம்" },
+              { value: "differently_abled", label: "Differently abled pension", label_ta: "மாற்றுத்திறனாளி ஓய்வூதியம்" }] },
+  { id: "full_name", label: "Full name", label_ta: "முழு பெயர்", type: "text", required: true },
+  { id: "dob", label: "Date of birth", label_ta: "பிறந்த தேதி", type: "date", required: true, help: "Say day, month and year." },
+  { id: "gender", label: "Gender", label_ta: "பாலினம்", type: "select", required: true,
+    options: [{ value: "male", label: "Male", label_ta: "ஆண்" }, { value: "female", label: "Female", label_ta: "பெண்" },
+              { value: "other", label: "Other", label_ta: "மற்றவை" }] },
+  { id: "aadhaar", label: "Aadhaar number", label_ta: "ஆதார் எண்", type: "text", required: true,
+    pattern: "^[0-9]{12}$", help: "It is the 12 digit number on your Aadhaar card.", help_ta: "இது உங்கள் ஆதார் அட்டையில் உள்ள 12 இலக்க எண்." },
+  { id: "mobile", label: "Mobile number", label_ta: "மொபைல் எண்", type: "text", required: true,
+    pattern: "^[6-9][0-9]{9}$", help: "It must be 10 digits and start with 6, 7, 8 or 9.", help_ta: "இது 10 இலக்கங்களாக இருக்க வேண்டும், 6, 7, 8 அல்லது 9 இல் தொடங்க வேண்டும்." },
+  { id: "annual_income", label: "Annual income", label_ta: "ஆண்டு வருமானம்", type: "number", required: true, help: "Your total income for one year, in rupees." },
+  { id: "consent", label: "Consent to terms", label_ta: "விதிமுறைகளுக்கு ஒப்புதல்", type: "checkbox", required: true },
+];
+const DOCS = [{ id: "aadhaar_card", label: "Aadhaar card", label_ta: "ஆதார் அட்டை" },
+              { id: "age_proof", label: "Age proof", label_ta: "வயதுச் சான்று" },
+              { id: "bank_passbook", label: "Bank passbook", label_ta: "வங்கி கணக்குப் புத்தகம்" }];
+
+const form = document.getElementById("form");
+for (const f of FIELDS.filter(f => f.type !== "checkbox")) {
+  const wrap = document.createElement("div");
+  wrap.innerHTML = `<label for="${f.id}">${f.label} / ${f.label_ta}${f.required ? " *" : ""}</label>`;
+  let el;
+  if (f.type === "select") {
+    el = document.createElement("select");
+    el.innerHTML = `<option value=""></option>` + f.options.map(o => `<option value="${o.value}">${o.label}</option>`).join("");
+  } else {
+    el = document.createElement("input");
+    el.type = f.type;
+  }
+  el.id = f.id; el.name = f.id; el.required = !!f.required;
+  if (f.pattern) el.pattern = f.pattern;
+  wrap.appendChild(el);
+  form.appendChild(wrap);
+}
+
+const fail = (code, message) => ({ ok: false, error: { code, message } });
+const field = id => FIELDS.find(f => f.id === id);
+
+function validate(f, value) {
+  if (f.pattern && !new RegExp(f.pattern).test(value)) return f.help || "Invalid format";
+  if (f.type === "date" && (isNaN(Date.parse(value)) || new Date(value) > new Date())) return "Invalid date";
+  if (f.type === "number" && !(Number(value) >= 0)) return "Must be a positive number";
+  if (f.type === "select" && !f.options.some(o => o.value === value)) return "Not an allowed option";
+  return null;
+}
+
+function registerTool(tool) {
+  window.__webmcpTools = window.__webmcpTools || {};
+  window.__webmcpTools[tool.name] = tool;
+  if (navigator.modelContext?.registerTool) navigator.modelContext.registerTool(tool);
+}
+
+registerTool({ name: "get_form_schema", description: "Describes the form fields", inputSchema: { type: "object", properties: {} },
+  async execute() {
+    return { ok: true, form_id: "tn_pension_stub", title: "Tamil Nadu Pension Scheme Application (stub)",
+             fields: FIELDS.map(f => ({ ...f, options: f.options || null })), required_documents: DOCS };
+  } });
+
+registerTool({ name: "fill_field", description: "Fill one field", inputSchema: { type: "object" },
+  async execute({ field_id, value }) {
+    const f = field(field_id);
+    if (!f) return fail("unknown_field", "Unknown field");
+    if (f.type === "checkbox") return fail("consent_required", "Use set_consent");
+    const reason = validate(f, String(value));
+    if (reason) return fail("invalid_value", reason);
+    const el = document.getElementById(field_id);
+    el.value = value;
+    el.dispatchEvent(new Event("input", { bubbles: true }));
+    el.dispatchEvent(new Event("change", { bubbles: true }));
+    return { ok: true, field_id };
+  } });
+
+registerTool({ name: "highlight_field", description: "Scroll to and outline a field", inputSchema: { type: "object" },
+  async execute({ field_id }) {
+    const el = document.getElementById(field_id);
+    if (!el) return fail("unknown_field", "Unknown field");
+    el.classList.add("hl");
+    el.scrollIntoView({ block: "center", behavior: "smooth" });
+    return { ok: true };
+  } });
+
+registerTool({ name: "get_form_state", description: "Which fields are filled", inputSchema: { type: "object" },
+  async execute() {
+    const req = FIELDS.filter(f => f.required && f.type !== "checkbox");
+    const filled = req.filter(f => document.getElementById(f.id).value).map(f => f.id);
+    return { ok: true, filled, missing_required: req.map(f => f.id).filter(id => !filled.includes(id)), errors: {} };
+  } });
+
+registerTool({ name: "get_terms_text", description: "Terms and privacy text", inputSchema: { type: "object" },
+  async execute() { return { ok: true, language: "en", text: document.getElementById("terms").innerText }; } });
+
+registerTool({ name: "set_consent", description: "Tick or untick consent", inputSchema: { type: "object" },
+  async execute({ accepted }) { document.getElementById("consent").checked = !!accepted; return { ok: true, accepted: !!accepted }; } });
+
+registerTool({ name: "submit_form", description: "Submit the application", inputSchema: { type: "object" },
+  async execute() {
+    const state = await window.__webmcpTools.get_form_state.execute();
+    if (state.missing_required.length) return fail("required_missing", "Missing: " + state.missing_required.join(", "));
+    if (!document.getElementById("consent").checked) return fail("consent_required", "Consent not given");
+    const ref = "TNP-2026-" + String(Math.floor(Math.random() * 900000) + 100000);
+    const box = document.getElementById("result");
+    box.style.display = "block"; box.textContent = "Application submitted. Reference: " + ref;
+    return { ok: true, reference_no: ref };
+  } });
+</script>
+</body>
+</html>

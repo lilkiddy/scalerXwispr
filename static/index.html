@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>XENON — Voice Form Assistant</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="/static/styles.css?v=2">
+</head>
+<body>
+    <div class="bg-overlay"></div>
+
+    <!-- SCREEN 1: language and mode -->
+    <main id="startScreen" class="box-frame login-frame">
+        <div class="header">
+            <div class="element-tile">
+                <span class="atomic-num">54</span>
+                <span class="element-sym">Xe</span>
+            </div>
+            <div class="title-block">
+                <h1>XENON</h1>
+                <p class="subtitle">VOICE FORM ASSISTANT</p>
+            </div>
+        </div>
+        <div class="divider"></div>
+
+        <div class="profile-panel">
+            <div class="input-label" id="langLabel">LANGUAGE / மொழி</div>
+            <div class="choice-row" role="radiogroup" aria-labelledby="langLabel">
+                <button class="choice active" data-lang="ta" role="radio" aria-checked="true">தமிழ்</button>
+                <button class="choice" data-lang="en" role="radio" aria-checked="false">English</button>
+            </div>
+        </div>
+        <div class="profile-panel">
+            <div class="input-label" id="modeLabel">STYLE / முறை</div>
+            <div class="choice-row" role="radiogroup" aria-labelledby="modeLabel">
+                <button class="choice active" data-mode="simple" role="radio" aria-checked="true">Simple / எளிய</button>
+                <button class="choice" data-mode="technical" role="radio" aria-checked="false">Technical / தொழில்நுட்பம்</button>
+            </div>
+        </div>
+
+        <div id="startStatus" class="status" role="status">Choose your language, then press start.</div>
+        <button id="startBtn" class="btn-box btn-primary" onclick="startSession()">START / தொடங்கு</button>
+    </main>
+
+    <!-- SCREEN 2: assistant + form -->
+    <div id="agentScreen" class="workspace hidden">
+        <section class="box-frame assistant-pane" aria-label="Voice assistant">
+            <div class="top-bar">
+                <div class="brand-mini">
+                    <span class="mini-sym">Xe</span>
+                    <span class="mini-name">XENON</span>
+                </div>
+                <div class="top-actions">
+                    <div id="phaseTag" class="profile-tag">—</div>
+                    <button class="btn-box btn-ghost" onclick="endSession()" id="endBtn">END</button>
+                </div>
+            </div>
+
+            <div class="mic-section">
+                <div class="mic-tray">
+                    <button id="micBtn" class="mic-btn" onclick="toggleRecording()" aria-label="Start or stop speaking (space bar)">🎙️</button>
+                </div>
+                <div id="status" class="status" role="status" aria-live="polite">Press the microphone or the space bar to speak</div>
+            </div>
+
+            <div class="dialogue-box">
+                <div class="result-box">
+                    <div class="result-label">YOU</div>
+                    <div id="userText" class="result-text">…</div>
+                </div>
+                <div class="result-box ai-box">
+                    <div class="ai-header">
+                        <div class="result-label">XENON</div>
+                        <button id="stopAudioBtn" class="btn-stop-audio hidden" onclick="stopTTS()">⏹ Stop voice</button>
+                    </div>
+                    <div id="aiText" class="result-text" aria-live="polite">…</div>
+                </div>
+            </div>
+
+            <div class="controls-row">
+                <label for="rateSlider" class="control-label">Voice speed <span id="rateValue">1.0×</span></label>
+                <input id="rateSlider" type="range" min="0.6" max="1.6" step="0.1" value="1.0">
+            </div>
+            <label class="control-check"><input id="handsFree" type="checkbox"> Hands-free: listen automatically after I speak</label>
+
+            <form id="textForm" class="text-row" onsubmit="return sendTyped(event)">
+                <input id="textInput" class="profile-input" type="text" placeholder="Or type here…" autocomplete="off" aria-label="Type your message">
+                <button class="btn-box btn-ghost" type="submit">SEND</button>
+            </form>
+
+            <div class="checklist-box">
+                <div class="result-label">CHECKLIST</div>
+                <ul id="checklist" class="checklist" aria-live="polite"></ul>
+            </div>
+        </section>
+
+        <section class="box-frame form-pane" aria-label="Application form">
+            <iframe id="formFrame" title="Pension application form"></iframe>
+        </section>
+    </div>
+
+    <!-- Confirmation dialog: the agent never submits or consents without this -->
+    <div id="confirmOverlay" class="overlay hidden" role="alertdialog" aria-modal="true" aria-labelledby="confirmTitle">
+        <div class="confirm-card">
+            <h2 id="confirmTitle">Please confirm</h2>
+            <p id="confirmSummary"></p>
+            <ul id="confirmRisks" class="risk-list"></ul>
+            <div class="confirm-actions">
+                <button id="confirmNo" class="btn-box btn-big btn-no">NO</button>
+                <button id="confirmYes" class="btn-box btn-big btn-yes">YES</button>
+            </div>
+            <p class="hint" id="confirmHint">You can also say yes or no.</p>
+        </div>
+    </div>
+
+    <script src="/static/app.js?v=2"></script>
+</body>
+</html>
